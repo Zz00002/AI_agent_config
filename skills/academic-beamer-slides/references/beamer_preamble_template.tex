@@ -1,0 +1,260 @@
+\documentclass[aspectratio=169,9pt,xcolor={dvipsnames,table}]{beamer}
+
+% ==================== ACADEMIC SERIF + CJK STACK ====================
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont[Ligatures=TeX]{Noto Serif}
+\setsansfont[Ligatures=TeX]{Noto Sans}
+\setmonofont{Liberation Mono}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\renewcommand{\familydefault}{\rmdefault}
+\setbeamerfont{normal text}{family=\rmfamily}
+\setbeamerfont{structure}{family=\rmfamily}
+\setbeamerfont{title}{family=\rmfamily,series=\bfseries}
+\setbeamerfont{subtitle}{family=\rmfamily}
+\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries}
+\setbeamerfont{framesubtitle}{family=\rmfamily}
+\AtBeginDocument{\rmfamily\usebeamerfont{normal text}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,multirow,colortbl,xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\DeclareMathSizes{5}{5}{5}{5}
+\DeclareMathSizes{6}{6}{5}{5}
+\DeclareMathSizes{7}{6}{5}{5}
+\DeclareMathSizes{8}{9}{6}{5}
+\DeclareMathSizes{9}{9}{6}{5}
+\DeclareMathSizes{10}{9}{6}{5}
+\DeclareMathSizes{10.95}{9}{6}{5}
+\DeclareMathSizes{12}{9}{6}{5}
+\DeclareMathSizes{14.4}{9}{6}{5}
+\DeclareMathSizes{17.28}{9}{6}{5}
+
+% ==================== RESTRAINED OKABE-ITO / NBER PALETTE ====================
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0F5C6E}
+\definecolor{TealSoft}{HTML}{F0F7F8}
+\definecolor{Royal}{HTML}{0072B2}
+\definecolor{BlueSoft}{HTML}{F3F6FA}
+\definecolor{Amber}{HTML}{B45309}
+\definecolor{AmberSoft}{HTML}{FBF7F2}
+\definecolor{Purple}{HTML}{5B3A82}
+\definecolor{Crimson}{HTML}{A62626}
+\definecolor{Slate}{HTML}{263238}
+\definecolor{Muted}{HTML}{64748B}
+\definecolor{LineGray}{HTML}{CBD5E1}
+\definecolor{BgLight}{HTML}{F8FAFC}
+
+% ==================== METADATA PARAMETERS ====================
+\newcommand{\runningfooter}{Short Paper Title \enspace|\enspace Author Name}
+\newcommand{\maindecktotal}{3}
+\newcommand{\appendixtotal}{1}
+
+% ==================== MINIMALIST SEMINAR THEME ====================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.65cm, text margin right=0.65cm}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=Slate,bg=white}
+\setbeamercolor{structure}{fg=Navy}
+\setbeamercolor{itemize item}{fg=Navy}
+\setbeamercolor{itemize subitem}{fg=Muted}
+\setbeamertemplate{itemize item}{\scriptsize\color{Navy}$\bullet$}
+\setbeamertemplate{itemize subitem}{\scriptsize\color{Muted}--}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+\setlength{\leftmargini}{1.15em}
+\setlength{\leftmarginii}{1.05em}
+\linespread{1.15}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ==================== HYPERLINK PILLS & DUAL COUNTER ====================
+\newif\ifappendixmode
+\appendixmodefalse
+
+\newcommand{\framebadge}{}
+\newcommand{\setbadge}[1]{\gdef\framebadge{#1}}
+
+\newcommand{\applink}[2]{%
+  \hyperlink{#1}{\tikz[baseline=(n.base)]\node[draw=Navy!35, fill=BgLight, rounded corners=1.5pt, inner xsep=4.5pt, inner ysep=1.5pt, font=\tiny\color{Navy}] (n) {#2 $\rightarrow$};}%
+}
+\newcommand{\backlink}[2]{%
+  \hyperlink{#1}{\tikz[baseline=(n.base)]\node[draw=Teal!40, fill=TealSoft, rounded corners=1.5pt, inner xsep=4.5pt, inner ysep=1.5pt, font=\tiny\color{Teal}] (n) {$\leftarrow$ #2};}%
+}
+
+\providecommand{\secname}{}
+\setbeamercolor{frametitle}{bg=white, fg=Navy}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,dp=0.06cm,leftskip=0.65cm,rightskip=0.65cm]{frametitle}%
+    \vspace*{0.22cm}%
+    {\hbox to \dimexpr\paperwidth-1.30cm\relax{\scriptsize\color{Muted}\secname\hfill\framebadge\gdef\framebadge{}}}\par\vspace{1.5pt}%
+    {\large\bfseries\color{Navy}\insertframetitle}\par\vspace{3pt}%
+    {\color{Navy!75}\rule{\dimexpr\paperwidth-1.30cm\relax}{0.6pt}}%
+  \end{beamercolorbox}%
+  \vspace{0.02cm}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,dp=0.14cm,leftskip=0.65cm,rightskip=0.65cm]{footline}%
+    {\color{LineGray}\rule{\dimexpr\paperwidth-1.30cm\relax}{0.35pt}}\par\vspace{2pt}%
+    \hbox to \dimexpr\paperwidth-1.30cm\relax{%
+      {\tiny\color{Muted}\runningfooter}%
+      \hfill{\tiny\color{Navy}\bfseries\ifappendixmode A\insertframenumber\ / A\appendixtotal\else\insertframenumber\ / \maindecktotal\fi}%
+    }%
+  \end{beamercolorbox}%
+}
+
+% ==================== SUBTLE INLINE TAKEAWAY & COLUMN HEADER ====================
+\newtcolorbox{takeaway}[1][核心结论]{%
+  enhanced, sharp corners=all, boxrule=0pt, leftrule=2.0pt,
+  colback=BgLight, colframe=Navy,
+  left=7pt, right=6pt, top=3.5pt, bottom=3.5pt,
+  before upper={\scriptsize\bfseries\color{Navy}#1：\hspace{2pt}\normalfont\scriptsize\color{Slate}}
+}
+
+\newcommand{\colhdr}[2][Navy]{%
+  {\small\bfseries\color{#1}#2}\par\vspace{2pt}{\color{#1!35}\rule{\linewidth}{0.5pt}}\par\vspace{4.5pt}%
+}
+
+\begin{document}
+
+% ============================================================
+% DEMO FRAME 1: MINIMALIST TITLE SLIDE
+% ============================================================
+\begin{frame}[plain]
+\vspace*{0.65cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}
+\vspace{0.55cm}
+\begin{center}
+{\footnotesize\color{Muted}\MakeUppercase{Academic Conference Presentation \enspace$\cdot$\enspace Empirical Asset Pricing}}\\[12pt]
+{\Large\bfseries\color{Navy} Minimalist Serif Beamer Template for Top Finance\\[4pt]
+\& Economics Seminars}\\[11pt]
+{\normalsize\bfseries\color{Slate} 顶会极简衬线学术报告模板：主报告与双向超链接技术附录示例}\\[18pt]
+{\color{LineGray}\rule{0.52\textwidth}{0.5pt}}\\[11pt]
+{\small\color{Navy}\textbf{Author Name}}\\[5pt]
+{\footnotesize\color{Muted} Working Paper Seminar Deck \quad|\quad \today}
+\end{center}
+\vspace{0.55cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}
+\end{frame}
+
+% ============================================================
+% DEMO FRAME 2: SECTION DIVIDER
+% ============================================================
+\begin{frame}[plain]
+\vspace*{2.1cm}
+\begin{center}
+{\normalsize\bfseries\color{Royal}\MakeUppercase{Section I}}\\[10pt]
+{\LARGE\bfseries\color{Navy} Empirical Design \& Main Findings}\\[14pt]
+{\color{LineGray}\rule{0.46\textwidth}{0.5pt}}\\[10pt]
+{\small\color{Muted} Answer-First Structure \enspace$\cdot$\enspace Pure Booktabs Tables \enspace$\cdot$\enspace Horizontal-Grid Figures}
+\end{center}
+\end{frame}
+
+% ============================================================
+% DEMO FRAME 3: ASSERTION-EVIDENCE TWO-COLUMN MAIN SLIDE
+% ============================================================
+\section{I. 实证结果示例}
+\setbadge{\applink{app_demo}{附录 A1: 技术细节}}
+\begin{frame}{命题式标题示例：高维正交信号显著提升样本外夏普比率并保持低换手}\hypertarget{main_demo}{}
+\vspace{0.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\colhdr[Navy]{1. 纯正交组合绩效对比（Booktabs 三线表）}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}L{3.10cm} r r r@{}}
+\toprule
+\textbf{样本外策略组别} & \textbf{年化收益} & \textbf{净夏普} & \textbf{月度 $\Delta$IC} \\
+\midrule
+低频基准模型 & +6.4\% & 1.24 & --- \\
+\rowcolor{TealSoft}
+对称五视角线性压缩 & \textbf{\color{Teal}+14.2\%} & \textbf{\color{Teal}2.31} & \textbf{\color{Teal}+1.74\%} \\
+\rowcolor{BlueSoft}
+三模型族等权集成 & \textbf{\color{Royal}+16.8\%} & \textbf{\color{Royal}2.69} & \textbf{\color{Royal}+2.80\%} \\
+\bottomrule
+\end{tabular}\par\vspace{0.12cm}
+{\raggedright\scriptsize\color{Slate}\textbf{表注}：严禁竖线、严禁强行缩放（如 resizebox）、仅对关键行使用浅色衬底，文字叙述中不出现任何工程变量名。\par}
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+{\scriptsize\bfseries\color{Navy} 2. 横截面净夏普对比（仅保留横向网格线）}\\[4pt]
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=6pt, bar width=10pt, width=6.2cm, height=3.45cm, enlarge x limits=0.25,
+  xtick={1,2,3}, xticklabels={低频基准, 线性压缩, 三族集成},
+  xticklabel style={font=\tiny}, yticklabel style={font=\tiny}, ymin=0, ymax=3.3,
+  ymajorgrids=true, xmajorgrids=false, grid style={gray!18},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}},
+  every node near coord/.append style={font=\tiny, anchor=south, inner sep=1pt}
+]
+\addplot[fill=Navy!75, draw=none] coordinates {(1,1.24) (2,2.31) (3,2.69)};
+\end{axis}
+\end{tikzpicture}\par\vspace{4pt}
+{\raggedright\scriptsize\color{Slate}图注自动左对齐，确保双栏底部整齐。\par}
+\end{column}
+\end{columns}
+\vspace{0.10cm}
+\begin{takeaway}[核心结论]
+每页只传达一个清晰判断：正交化组合在不依赖杠杆暴露的前提下实现翻倍样本外夏普（\textbf{2.69 vs 1.24}），点击右上角可直达附录 A1。
+\end{takeaway}
+\end{frame}
+
+% ============================================================
+% DEMO FRAME 4: APPENDIX DIVIDER + DUAL COUNTER RESET
+% ============================================================
+\appendix
+\begin{frame}[plain,noframenumbering]
+\vspace*{2.1cm}
+\begin{center}
+{\normalsize\bfseries\color{Teal}\MakeUppercase{Technical Appendix}}\\[10pt]
+{\LARGE\bfseries\color{Navy} 技术附录与稳健性补充（A1）}\\[14pt]
+{\color{LineGray}\rule{0.46\textwidth}{0.5pt}}\\[10pt]
+{\small\color{Muted} 点击右上角“返回正文”按钮可立即回到主报告对应页面}
+\end{center}
+\end{frame}
+\appendixmodetrue
+\setcounter{framenumber}{0}
+
+% ============================================================
+% DEMO FRAME 5: APPENDIX SLIDE A1
+% ============================================================
+\section*{技术附录 A1}
+\setbadge{\backlink{main_demo}{返回正文：实证结果示例}}
+\begin{frame}{附录 A1：技术补充细节、闭式方程与稳健性边界}\hypertarget{app_demo}{}
+\vspace{0.05cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\colhdr[Navy]{1. 计量设定与符号规范}
+\begin{itemize}\scriptsize\setlength{\itemsep}{3pt}
+  \item \textbf{闭式估计量}：在扩张样本窗 $[0..t-1]$ 上保持严格因果截断，杜绝未来函数。
+  \item \textbf{数学字体对齐}：行内与独立公式均与正文采用一致的衬线字号层级。
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\colhdr[Teal]{2. 编译与视觉验收清单}
+\begin{itemize}\scriptsize\setlength{\itemsep}{3pt}
+  \item 离线 XeLaTeX 编译零行溢出（Overfull hbox）、零字体回退告警、零链接越界告警。
+  \item 输出高分辨率 PNG 逐页核查，确认无文字重叠或越界裁切。
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
